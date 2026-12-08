@@ -1,58 +1,125 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<div align="center">
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+# ⏱️ Timer
 
-## About Laravel
+**Focus blocks, countdowns, and stopwatches — beautifully together.**
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+A polished, open-source time-tracking app built with **Laravel 13**, **Tailwind CSS v4**, and **Alpine.js**.
+Run any timer as a guest, or sign in to keep a per-user history of every session with summary stats.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+[![Tests](https://img.shields.io/badge/tests-43%20passing-brightgreen)](#testing)
+[![PHP](https://img.shields.io/badge/PHP-8.3-777bb4?logo=php&logoColor=white)](https://www.php.net/)
+[![Laravel](https://img.shields.io/badge/Laravel-13-ff2d20?logo=laravel&logoColor=white)](https://laravel.com)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38bdf8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+</div>
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## ✨ Features
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- **Three timer modes** — Focus (Pomodoro-style presets), Countdown (any duration up to 24h), and Stopwatch (with millisecond precision).
+- **Live digital clock** — a browser-local, 12-hour clock with AM/PM on the landing page.
+- **Session history** — sign in to save completed sessions and review a paginated history with aggregate stats.
+- **Guests welcome** — anyone can run a timer; only saving history requires an account.
+- **Modern UI** — Tailwind CSS v4 design tokens, light/dark mode, subtle entrance animations, and gradient accents.
+- **Accessible** — semantic roles, visible focus rings, and full `prefers-reduced-motion` support.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## 🧱 Tech Stack
 
-## Agentic Development
+| Layer | Choice |
+| --- | --- |
+| Framework | Laravel 13 (PHP 8.3) |
+| Frontend | Tailwind CSS 4 (CSS-first `@theme`), Alpine.js, Vite 8 |
+| Database | SQLite (swap for MySQL/Postgres in production) |
+| Testing | Pest 4 |
+| Auth | Laravel Breeze (session-based) |
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## 🚀 Quick Start
 
 ```bash
-composer require laravel/boost --dev
+# 1. Clone
+git clone https://github.com/shibbirtm1/timer.git
+cd timer
 
-php artisan boost:install
+# 2. Install dependencies
+composer install
+npm install
+
+# 3. Configure environment
+cp .env.example .env
+php artisan key:generate
+
+# 4. Create the database
+touch database/database.sqlite
+php artisan migrate
+
+# 5. Run everything (server + Vite + queue + logs)
+composer run dev
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Then open <http://localhost:8000>.
 
-## Contributing
+> Prefer separate processes? Run `php artisan serve` and `npm run dev` in two terminals.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Build for production
 
-## Code of Conduct
+```bash
+npm run build
+php artisan migrate --force
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## 🗺️ Routes
 
-## Security Vulnerabilities
+| Method | URI | Middleware | Description |
+| --- | --- | --- | --- |
+| `GET` | `/` | public | Landing page with live clock |
+| `GET` | `/timer` | public | Timer workspace (`?mode=focus\|countdown\|stopwatch`) |
+| `GET` | `/history` | `auth` | Paginated session history + stats |
+| `POST` | `/sessions` | `auth` | Store a completed session |
+| `DELETE` | `/sessions/{session}` | `auth` | Delete one of your sessions |
+| — | `/login`, `/register`, `/profile` | Breeze | Authentication and account |
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## 🏗️ Architecture
 
-## License
+```
+app/
+├── Enums/TimerMode.php              # focus | countdown | stopwatch
+├── Models/TimerSession.php          # per-user completed runs
+├── Policies/TimerSessionPolicy.php  # owner-only deletion
+├── Http/Controllers/                # Timer, History, TimerSession, auth
+└── Http/Requests/                   # StoreTimerSessionRequest validation
+resources/
+├── js/
+│   ├── timers/useTimer.js           # rAF + performance.now engine
+│   ├── timers/workspace.js          # Alpine timer component
+│   ├── lib/session.js               # CSRF-aware fetch
+│   └── clock.js                     # landing clock
+├── views/components/                # ui/*, clock/*, timer/*, layout/*
+└── css/app.css                      # @theme tokens
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+**Timer math** is timestamp-based (`performance.now()`), so elapsed time never drifts from interval ticks. Completed sessions are stored one row per finished run, indexed by `(user_id, started_at)`.
+
+## 🧪 Testing
+
+```bash
+php artisan test --compact   # 43 tests
+vendor/bin/pint --format agent
+npm run build
+```
+
+Coverage includes guest access, per-field validation, ownership isolation, history scoping, and the `TimerMode` enum.
+
+## 🤝 Contributing
+
+Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Run the test suite and `vendor/bin/pint` before submitting.
+
+## 🔒 Security
+
+Found a vulnerability? Please follow [SECURITY.md](SECURITY.md) instead of opening a public issue.
+
+## 📄 License
+
+Released under the [MIT License](LICENSE).
