@@ -1,5 +1,6 @@
-export function digitalClock() {
+export function digitalClock({ hour24 = false } = {}) {
     return {
+        hour24,
         time: '--:--:--',
         period: '',
         intervalId: null,
@@ -9,7 +10,7 @@ export function digitalClock() {
                 hour: '2-digit',
                 minute: '2-digit',
                 second: '2-digit',
-                hour12: true,
+                hour12: !this.hour24,
             });
 
             const tick = () => {

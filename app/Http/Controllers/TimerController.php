@@ -18,8 +18,13 @@ class TimerController extends Controller
             'mode' => ['nullable', Rule::enum(TimerMode::class)],
         ]);
 
+        $user = $request->user();
+
         return view('timer', [
-            'initialMode' => $request->query('mode', TimerMode::Focus->value),
+            'initialMode' => $request->query('mode', $user?->default_timer_mode?->value ?? TimerMode::Focus->value),
+            'focusMinutes' => $user?->default_focus_minutes ?? 25,
+            'countdownSeconds' => $user?->default_countdown_seconds ?? 1500,
+            'soundEnabled' => $user?->timer_sound_enabled ?? true,
         ]);
     }
 }

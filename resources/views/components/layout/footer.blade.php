@@ -7,7 +7,7 @@
                 </span>
                 <div>
                     <p class="text-base font-semibold tracking-tight text-ink">{{ config('app.name', 'Timer') }}</p>
-                    <p class="text-sm text-ink-muted">{{ __('Focus, countdown, and stopwatch — together.') }}</p>
+                    <p class="text-sm text-ink-muted">{{ __('Focus, countdown, and stopwatch, together.') }}</p>
                 </div>
             </div>
 
@@ -16,6 +16,7 @@
                 <a href="{{ route('timer') }}" class="text-ink-muted transition hover:text-ink">{{ __('Timer') }}</a>
                 @auth
                     <a href="{{ route('history.index') }}" class="text-ink-muted transition hover:text-ink">{{ __('History') }}</a>
+                    <a href="{{ route('settings.edit') }}" class="text-ink-muted transition hover:text-ink">{{ __('Settings') }}</a>
                     <a href="{{ route('profile.edit') }}" class="text-ink-muted transition hover:text-ink">{{ __('Profile') }}</a>
                 @endauth
                 <a href="https://github.com/shibbirtm1/timer" target="_blank" rel="noopener noreferrer" class="text-ink-muted transition hover:text-ink">{{ __('Source') }}</a>

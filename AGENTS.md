@@ -5,7 +5,7 @@
 
 ## Foundational Context
 
-This application is a Laravel application running on PHP 8.3. Always use the APIs that match the installed major version of each package — do not assume a version.
+This application is a Laravel application running on PHP 8.3. Always use the APIs that match the installed major version of each package, do not assume a version.
 
 Before relying on a package's API, confirm its installed version:
 - PHP packages: run `composer show --direct` to list direct dependencies with versions, or `composer show <vendor/package>` for a single package.
@@ -13,7 +13,7 @@ Before relying on a package's API, confirm its installed version:
 
 ## Skills Activation
 
-This project has domain-specific skills available in `**/skills/**`. You MUST activate the relevant skill whenever you work in that domain — don't wait until you're stuck.
+This project has domain-specific skills available in `**/skills/**`. You MUST activate the relevant skill whenever you work in that domain, don't wait until you're stuck.
 
 ## Conventions
 
@@ -150,7 +150,7 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 
 # Frontend (Tailwind CSS v4)
 
-- Tailwind is **v4** with CSS-first configuration. Add design tokens to the `@theme` block in `resources/css/app.css`. Never create `tailwind.config.js` and never use `@tailwind` directives — use `@import "tailwindcss"`.
+- Tailwind is **v4** with CSS-first configuration. Add design tokens to the `@theme` block in `resources/css/app.css`. Never create `tailwind.config.js` and never use `@tailwind` directives, use `@import "tailwindcss"`.
 - Style with utility classes in Blade. Use `gap-*` for spacing between siblings, not margins.
 - Use `bg-{color}/{opacity}` instead of the removed `bg-opacity-*` utility.
 - Support dark mode with `dark:` variants when the surrounding UI does.

@@ -36,6 +36,19 @@
         display: none !important;
     }
 
+    a,
+    button:not(:disabled),
+    [role='button']:not(:disabled),
+    summary {
+        cursor: pointer;
+    }
+
+    button:disabled,
+    [role='button']:disabled,
+    [aria-disabled='true'] {
+        cursor: not-allowed;
+    }
+
     :focus-visible {
         @apply outline-2 outline-offset-2 outline-accent;
     }
@@ -89,6 +102,27 @@
 
 @utility animate-glow {
     animation: glow-pulse 9s ease-in-out infinite;
+}
+
+@keyframes bezel-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@utility animate-bezel {
+    animation: bezel-spin 32s linear infinite;
+}
+
+@layer components {
+    .timer-ticks {
+        background: repeating-conic-gradient(
+            currentColor 0deg 1.2deg,
+            transparent 1.2deg 15deg
+        );
+        -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 9px), #000 calc(100% - 8px));
+        mask: radial-gradient(farthest-side, transparent calc(100% - 9px), #000 calc(100% - 8px));
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {

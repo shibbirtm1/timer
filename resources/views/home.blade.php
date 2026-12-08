@@ -8,7 +8,7 @@
             </div>
 
             <div class="animate-rise mt-8 flex justify-center [animation-delay:100ms]">
-                <x-clock.digital-clock />
+                <x-clock.digital-clock :hour24="$use24HourClock" />
             </div>
 
             <h1 class="animate-rise mt-6 bg-linear-to-br from-ink via-ink to-accent bg-clip-text text-4xl font-semibold tracking-tight text-transparent sm:text-5xl [animation-delay:200ms]">
@@ -18,13 +18,13 @@
                 {{ __('Run a focus block, a countdown, or a stopwatch. Sign in to keep a history of every session and watch your focus time add up.') }}
             </p>
 
-            <div class="animate-rise mt-8 flex flex-wrap items-center justify-center gap-3 [animation-delay:400ms]">
-                <x-ui.button size="lg" :href="route('timer')">{{ __('Start a timer') }}</x-ui.button>
+            <div class="animate-rise mt-8 flex flex-col items-center gap-5 [animation-delay:400ms]">
+                <x-timer.start-button :href="route('timer')" :label="__('Start a timer')" />
 
                 @auth
-                    <x-ui.button size="lg" variant="secondary" :href="route('history.index')">{{ __('View history') }}</x-ui.button>
+                    <x-timer.live-button :href="route('history.index')" :label="__('View history')" />
                 @else
-                    <x-ui.button size="lg" variant="secondary" :href="route('login')">{{ __('Sign in') }}</x-ui.button>
+                    <x-timer.live-button :href="route('login')" :label="__('Sign in')" />
                 @endauth
             </div>
         </section>

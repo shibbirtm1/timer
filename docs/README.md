@@ -1,4 +1,4 @@
-# Timer — Documentation
+# Timer: Documentation
 
 Product and engineering documentation for the Timer app (Laravel 13 + Tailwind v4).
 
